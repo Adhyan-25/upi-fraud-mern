@@ -15,8 +15,7 @@ export default function Header({ analysis }) {
     const check = async () => {
       try {
         // /api/health answers 503 (an Error in our api helper) when degraded, so read it via fetch directly
-        const res = await fetch('/api/health');
-        const data = await res.json();
+        const data = await api.health();
         if (alive) setHealth(data);
       } catch {
         if (alive) setHealth('unreachable');
@@ -28,7 +27,8 @@ export default function Header({ analysis }) {
   }, []);
 
   const dot = (up) => <span className={`dot ${up === null ? 'unknown' : up ? 'up' : 'down'}`} aria-hidden="true" />;
-  const apiUp = health && health !== 'unreachable';
+  const demoMode = health?.status === 'demo';
+  const apiUp = health && health !== 'unreachable' && !demoMode;
 
   return (
     <>
@@ -44,7 +44,7 @@ export default function Header({ analysis }) {
           <a href="https://github.com/Adhyan-25/upi-fraud-mern" target="_blank" rel="noreferrer">Source ↗</a>
         </nav>
         <div className="site-header__status" title="Health of the backing services">
-          <span>{dot(apiUp === null ? null : apiUp)} API</span>
+          <span>{dot(apiUp === null ? null : apiUp)} {demoMode ? 'DEMO' : 'API'}</span>
           <span>{dot(apiUp === null ? null : apiUp && health.mongo === 'connected')} DB</span>
           <span>{dot(apiUp === null ? null : apiUp && health.detection === 'up')} ENGINE</span>
         </div>
@@ -55,7 +55,7 @@ export default function Header({ analysis }) {
           <h1 id="hero-title">Follow the <span>money.</span></h1>
           <p className="hero-panel__lede">A synthetic transaction lab for spotting unusual flows, tracing risk signals and reviewing cases.</p>
           <div className="hero-panel__meta">
-            <span className="hero-panel__badge">Prototype · synthetic data only</span>
+            <span className="hero-panel__badge">{demoMode ? 'Seeded demo · synthetic data only' : 'Prototype · synthetic data only'}</span>
             {analysis && <span>{analysis.meta.days} days · {Number(analysis.meta.accountsTotal).toLocaleString('en-IN')} accounts</span>}
           </div>
         </div>

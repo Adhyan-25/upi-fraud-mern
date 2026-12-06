@@ -3,6 +3,8 @@
 A full-stack web app that finds **suspicious money-movement patterns** in UPI-style transactions and lets
 analysts review them. It is a **prototype that works on synthetic (made-up) data only**.
 
+The Vercel UI opens with a seeded sample review queue. Case filters, status changes and notes work in the browser without MongoDB or the Python service. This is a prebuilt illustrative sample, not a fresh ML analysis; uploading data and running the detector still require the full backend stack described below.
+
 > ⚠️ A high risk score is a *model suspicion*, not proof of fraud. This is not an enforcement system.
 
 | Layer | Technology | Folder | Port |

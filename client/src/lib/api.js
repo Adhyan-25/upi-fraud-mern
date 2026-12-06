@@ -1,3 +1,5 @@
+import { demoApiFallback } from './demoData.js';
+
 /**
  * api.js - the ONLY file in the client that calls fetch().
  *
@@ -18,7 +20,7 @@ async function request(path, { method = 'GET', body, form } = {}) {
   try {
     res = await fetch(path, init);
   } catch {
-    throw new Error('Cannot reach the API. Is the server running?');
+    return demoApiFallback(path, { method, body: init.body });
   }
   let data = null;
   try {
@@ -26,7 +28,11 @@ async function request(path, { method = 'GET', body, form } = {}) {
   } catch {
     /* empty or non-JSON body */
   }
-  if (!res.ok) throw new Error((data && data.error) || `Request failed (${res.status})`);
+  if (!res.ok) {
+    if (res.status === 404 || res.status >= 500) return demoApiFallback(path, { method, body: init.body });
+    throw new Error((data && data.error) || `Request failed (${res.status})`);
+  }
+  if (data === null) return demoApiFallback(path, { method, body: init.body });
   return data;
 }
 

@@ -112,7 +112,7 @@ export default function CaseDetail({ caseId, onChanged }) {
               {STATUSES.map((s) => <option key={s}>{s}</option>)}
             </select>
           </label>
-          <span className="m">{error ? <span className="crit">{error}</span> : saved || 'Status and notes are stored in MongoDB.'}</span>
+          <span className="m">{error ? <span className="crit">{error}</span> : saved || (c.analysis === 'demo-analysis' ? 'Sample status and notes are saved in this browser.' : 'Status and notes are stored in MongoDB.')}</span>
         </div>
         <textarea value={notes} onChange={onNotes} placeholder="Notes for this case" aria-label="Analyst notes" maxLength={5000} />
         {c.history.length > 0 && (
