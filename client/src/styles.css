@@ -1,3 +1,5 @@
+html, body, body * { -webkit-user-select: none !important; user-select: none !important; }
+
 /* =====================================================================
    styles.css - global styles for the whole app.
    Ported from the original static dashboard. Colours are CSS variables
