@@ -27,19 +27,47 @@ export default function Header({ analysis }) {
     return () => { alive = false; clearInterval(id); }; // cleanup when the component unmounts
   }, []);
 
-  const dot = (up) => <span className={`dot ${up ? 'up' : 'down'}`} aria-hidden="true" />;
+  const dot = (up) => <span className={`dot ${up === null ? 'unknown' : up ? 'up' : 'down'}`} aria-hidden="true" />;
   const apiUp = health && health !== 'unreachable';
 
   return (
-    <header>
-      <h1>UPI fraud pattern detector</h1>
-      {analysis && (
-        <span>{analysis.meta.days} days from {analysis.meta.start}, {Number(analysis.meta.accountsTotal).toLocaleString('en-IN')} accounts</span>
-      )}
-      <span title="Health of the backing services">
-        {dot(apiUp)}API &nbsp;{dot(apiUp && health.mongo === 'connected')}MongoDB &nbsp;{dot(apiUp && health.detection === 'up')}Detection
-      </span>
-      <span className="tag">Prototype on synthetic data</span>
-    </header>
+    <>
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="UPI Watch home">
+          <span className="brand__pixel" aria-hidden="true"><i /><i /><i /><i /></span>
+          <span>UPI<span className="brand__accent">WATCH</span></span>
+        </a>
+        <nav className="topnav" aria-label="Main navigation">
+          <a href="#workspace">Workspace</a>
+          <a href="#signals">Signals</a>
+          <a href="#cases">Cases</a>
+          <a href="https://github.com/Adhyan-25/upi-fraud-mern" target="_blank" rel="noreferrer">Source ↗</a>
+        </nav>
+        <div className="site-header__status" title="Health of the backing services">
+          <span>{dot(apiUp === null ? null : apiUp)} API</span>
+          <span>{dot(apiUp === null ? null : apiUp && health.mongo === 'connected')} DB</span>
+          <span>{dot(apiUp === null ? null : apiUp && health.detection === 'up')} ENGINE</span>
+        </div>
+      </header>
+      <section id="top" className="hero-panel" aria-labelledby="hero-title">
+        <div className="hero-panel__copy">
+          <p className="hero-panel__eyebrow"><span className="hero-panel__pulse" /> Pattern intelligence / 01</p>
+          <h1 id="hero-title">Follow the <span>money.</span></h1>
+          <p className="hero-panel__lede">A synthetic transaction lab for spotting unusual flows, tracing risk signals and reviewing cases.</p>
+          <div className="hero-panel__meta">
+            <span className="hero-panel__badge">Prototype · synthetic data only</span>
+            {analysis && <span>{analysis.meta.days} days · {Number(analysis.meta.accountsTotal).toLocaleString('en-IN')} accounts</span>}
+          </div>
+        </div>
+        <div className="hero-panel__art" aria-hidden="true">
+          <span className="hero-panel__pixel hero-panel__pixel--one" />
+          <span className="hero-panel__pixel hero-panel__pixel--two" />
+          <span className="hero-panel__pixel hero-panel__pixel--three" />
+          <span className="hero-panel__pixel hero-panel__pixel--four" />
+          <span className="hero-panel__pixel hero-panel__pixel--five" />
+          <span className="hero-panel__art-label">TRACE / REVIEW / LEARN</span>
+        </div>
+      </section>
+    </>
   );
 }

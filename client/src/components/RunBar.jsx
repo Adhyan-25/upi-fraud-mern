@@ -46,7 +46,7 @@ export default function RunBar({ runs, analysisId, onSelect, onCreate, onUpload,
   const big = Number(nTransactions) >= 500000;
 
   return (
-    <div className="runbar">
+    <div className="runbar" id="workspace">
       <div className="grp">
         <label htmlFor="run">Run</label>
         <select id="run" value={analysisId || ''} onChange={(e) => onSelect(e.target.value)} disabled={!runs.length || busy}>

@@ -81,11 +81,11 @@ export default function App() {
           <SummaryBar analysis={analysis} />
           <main>
             <div className="col">
-              <section>
+              <section id="signals">
                 <h2>Transactions and flags by day<small>hover a bar for the day’s counts</small></h2>
                 <VolumeChart volume={analysis.volume} start={analysis.meta.start} />
               </section>
-              <ReviewQueue analysisId={analysis._id} selectedId={selectedCaseId} onSelect={setSelectedCaseId} reloadKey={reload} />
+              <div id="cases"><ReviewQueue analysisId={analysis._id} selectedId={selectedCaseId} onSelect={setSelectedCaseId} reloadKey={reload} /></div>
             </div>
             <div className="col">
               {/* After a status change, bump `reload` so the status counts in the summary refresh */}
