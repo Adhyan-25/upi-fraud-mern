@@ -20,6 +20,11 @@ import ReviewQueue from './components/ReviewQueue.jsx';
 import CaseDetail from './components/CaseDetail.jsx';
 import { PatternBars, EvaluationPanel, ScenarioPanel, CrossValidationPanel } from './components/Panels.jsx';
 
+function readableApiError(error) {
+  if (/\b404\b/.test(error?.message || '')) return 'The API is not connected to this live interface yet.';
+  return error?.message || 'The API could not be reached.';
+}
+
 export default function App() {
   const [runs, setRuns] = useState([]);               // light list for the selector
   const [analysisId, setAnalysisId] = useState(null); // currently selected run
@@ -39,7 +44,7 @@ export default function App() {
 
   // First load: fetch the runs
   useEffect(() => {
-    refreshRuns().catch((e) => setError(e.message));
+    refreshRuns().catch((e) => setError(readableApiError(e)));
   }, [refreshRuns]);
 
   // Whenever the selected run changes (or `reload` is bumped) load its details
@@ -58,7 +63,7 @@ export default function App() {
   /** Wrap an async action with busy/error handling so RunBar buttons stay simple. */
   const runAction = async (fn) => {
     setBusy(true); setError('');
-    try { await fn(); } catch (e) { setError(e.message); } finally { setBusy(false); }
+    try { await fn(); } catch (e) { setError(readableApiError(e)); } finally { setBusy(false); }
   };
 
   const onCreate = (opts) => runAction(async () => { const a = await api.createSynthetic(opts); await refreshRuns(a._id); });
@@ -74,7 +79,7 @@ export default function App() {
 
       {!analysis ? (
         <p className="summary">
-          {busy ? 'Running detection… this can take a few seconds.' : 'No analysis yet. Generate synthetic data or upload a CSV above to get started.'}
+          {busy ? 'Running detection… this can take a few seconds.' : error ? 'Connect the API, MongoDB and Python detection service to create or load an analysis.' : 'No analysis yet. Generate synthetic data or upload a CSV above to get started.'}
         </p>
       ) : (
         <>
