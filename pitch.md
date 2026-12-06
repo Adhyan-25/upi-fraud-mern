@@ -494,7 +494,7 @@ Only the **IsolationForest** (the trained part). The rule thresholds are fixed a
 | **Benign look-alike** | Innocent behaviour that superficially resembles a fraud pattern (e.g. a traveller paying from a new IP) |
 | **Holdout** | The chronologically later 40% of transactions, never used for training, used only for evaluation |
 | **CV** | Cross-Validation — evaluating a model's performance across multiple train/test splits |
-| **F1 score** | Harmonic mean of Precision and Recall |
+| **F1 score** | Harmonic Mean of Precision and Recall |
 | **Risk score** | Heuristic 0–100 ranking score (NOT a probability); higher = more suspicious |
 
 ---
