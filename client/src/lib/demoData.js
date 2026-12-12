@@ -1,8 +1,4 @@
 const patterns = ['cycle', 'rapid_onward', 'burst', 'split', 'unusual_behavior', 'irregular_ip'];
-const labels = {
-  cycle: 'Circular transfer', rapid_onward: 'Rapid onward transfer', burst: 'Burst of transfers',
-  split: 'Split into small transfers', unusual_behavior: 'Unusual for this sender', irregular_ip: 'Irregular IP address',
-};
 const inr = (n) => Math.round(n).toLocaleString('en-IN');
 const statuses = ['Open', 'Investigating', 'Escalated', 'Resolved'];
 
@@ -58,15 +54,15 @@ export function demoAnalysis() {
   };
 }
 
-export function demoRuns() {
+function demoRuns() {
   const analysis = demoAnalysis();
   return [{ _id: analysis._id, name: analysis.name, createdAt: analysis.createdAt, meta: analysis.meta }];
 }
 
-export function demoCases(analysisId, filters = {}) {
+function demoCases(filters) {
   const all = savedCases();
   const q = String(filters.q || '').toLowerCase();
-  let rows = all.filter((c) => (!filters.category || c.riskCategory === filters.category)
+  const rows = all.filter((c) => (!filters.category || c.riskCategory === filters.category)
     && (!filters.status || c.status === filters.status)
     && (!filters.pattern || c.evidence.some((e) => e.pattern === filters.pattern))
     && (!q || `${c.sender} ${c.receiver} ${c.txId}`.toLowerCase().includes(q)));
@@ -84,7 +80,7 @@ export function demoApiFallback(path, options = {}) {
   if (clean === '/api/analyses' && method === 'POST') return demoAnalysis();
   if (clean === '/api/analyses/demo-analysis' && method === 'GET') return demoAnalysis();
   const listMatch = clean.match(/^\/api\/analyses\/demo-analysis\/cases$/);
-  if (listMatch) return demoCases('demo-analysis', Object.fromEntries(new URLSearchParams(path.split('?')[1] || '')));
+  if (listMatch) return demoCases(Object.fromEntries(new URLSearchParams(path.split('?')[1] || '')));
   const oneMatch = clean.match(/^\/api\/cases\/(demo-case-\d+)$/);
   if (oneMatch) {
     const all = savedCases();
@@ -99,5 +95,3 @@ export function demoApiFallback(path, options = {}) {
   if (clean === '/api/analyses/demo-analysis' && method === 'DELETE') return { ok: true };
   throw new Error('This action needs the full analysis API. The seeded preview supports case filters, status, and notes.');
 }
-
-export const patternLabels = labels;
