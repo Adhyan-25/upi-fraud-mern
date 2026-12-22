@@ -7,6 +7,12 @@ The Vercel UI opens with a seeded sample review queue. Case filters, status chan
 
 > ⚠️ A high risk score is a *model suspicion*, not proof of fraud. This is not an enforcement system.
 
+<p align="center">
+  <img src="docs/media/demo.gif" width="880" alt="Filtering the synthetic transaction queue and highlighting a circular transfer in the money flow graph.">
+</p>
+
+Recorded with synthetic data. For this preview, the sample evidence arrays were joined into text in local browser storage so the case details could render.
+
 | Layer | Technology | Folder | Port |
 |---|---|---|---|
 | **M**ongoDB – stores analysis runs, flagged cases, analyst status & notes | MongoDB 6/7 + Mongoose | – | 27017 |
